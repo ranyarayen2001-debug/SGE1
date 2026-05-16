@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <title>Bulletin Détail</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 900px;
+      margin: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      text-align: center;
+      color: #34495e;
+      margin-bottom: 20px;
+    }
+
+    .info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th {
+      background: #2c3e50;
+      color: white;
+      padding: 10px;
+    }
+
+    td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .total {
+      font-weight: bold;
+      background: #ecf0f1;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .admis {
+      background: #2ecc71;
+      color: white;
+    }
+
+    .ajourne {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 12px;
+      color: gray;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #3498db;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+    }
+
+    a:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container">
+
+  <h2>BULLETIN DE NOTES</h2>
+  <h3 th:text="${bulletin.etudiant.nom + ' ' + bulletin.etudiant.prenom}"></h3>
+
+  <div class="info">
+    <div>
+      <p><b>Groupe:</b> <span th:text="${bulletin.etudiant.groupe}"></span></p>
+    </div>
+
+    <div>
+      <p><b>Filière:</b> <span th:text="${bulletin.etudiant.filiere.nom}"></span></p>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>Module</th>
+      <th>Coefficient</th>
+      <th>Note</th>
+      <th>Somme</th>
+    </tr>
+
+    <tr th:each="n : ${bulletin.notes}">
+      <td th:text="${n.module.nom}"></td>
+      <td th:text="${n.module.coefficient}"></td>
+      <td th:text="${n.valeur}"></td>
+      <td th:text="${n.valeur * n.module.coefficient}"></td>
+    </tr>
+
+    <tr class="total">
+      <td>Total</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </table>
+
+  <br/>
+
+  <p><b>Moyenne Générale:</b> <span th:text="${bulletin.moyenneGenerale}"></span></p>
+  <p><b>Mention:</b> <span th:text="${bulletin.mention}"></span></p>
+
+  <div th:classappend="${bulletin.admis} ? 'result admis' : 'result ajourne'">
+    Résultat:
+    <span th:text="${bulletin.admis} ? 'ADMIS' : 'AJOURNÉ'"></span>
+  </div>
+
+  <a th:href="@{/bulletins}">← Retour</a>
+
+  <div class="footer">
+    Ce bulletin est généré automatiquement par le SGE.
+  </div>
+
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>
